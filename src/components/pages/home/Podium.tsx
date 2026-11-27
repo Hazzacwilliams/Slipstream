@@ -34,7 +34,7 @@ export default function Podium({ top3 }: PodiumProps) {
                                     <div className="text-xs font-semibold uppercase tracking-widest text-neutral-400">{podium.position === "1" ? "Leader" : "-" + (parseInt(topPoints) - parseInt(podium.points))}</div>
                                     <div className="font-barlow text-3xl font-extrabold tabular-nums pt-2 ">{podium.points} <span className="pl-1 text-xs sm:text-sm font-bold text-neutral-400">PTS</span></div>
                                 </div>
-                                <div className={`${podiumStepStyle[podium.position]} flex justify-center items-center`}><span className={`font-barlow font-extrabold italic ${podiumNumberSize[podium.position]}`}>{podium.position}</span></div>
+                                <div className={`${podiumStepStyle[podium.position]} flex justify-center items-center`}><span className={`font-barlow font-extrabold italic text- ${podiumNumberSize[podium.position]}`}>{podium.position}</span></div>
                             </div>
                     )
                 })

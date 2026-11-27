@@ -88,9 +88,44 @@ export interface Races {
     ThirdPractice?: SessionTime
     SprintQualifying?: SessionTime
     Sprint?: SessionTime
+    SprintResults?: Results[]
     Qualifying: SessionTime
-    result: string
+    QualifyingResults?: QualifyingResult[]
+    Results?: Results[]
+
 }
+
+export interface QualifyingResult {
+    number: string
+    position: string
+    Driver: Driver
+    Constructor: Constructor
+    Q1: string
+    Q2?: string
+    Q3?: string
+}
+
+export interface Results {
+    number: string
+    position: string
+    points: string
+    Driver: Driver
+    Constructor: Constructor
+    grid: string
+    laps: string
+    Time: {
+        millis: string
+        time: string
+    }
+    FastestLap: {
+        rank: string
+        lap: string
+        Time: {
+            time: string
+        }
+    }
+}
+
 
 export interface Circuit {
     circuitId: string
@@ -121,3 +156,18 @@ export type DayWeather = {
     low: number
     rainChance: (number | null)
 }
+
+export type MonthRaces = {
+    month: string
+    races: Races[]
+}
+
+export type Status = "finished" | "current" | "upcoming"
+
+export type TimeFormat = {
+    days: string
+    hours: string
+    minutes: string
+    seconds: string
+}
+

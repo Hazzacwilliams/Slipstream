@@ -11,7 +11,7 @@ type RaceWeekendProps = {
     now: number
 }
 
-export default function RaceWeekend({ nextRace }: RaceWeekendProps) {
+export default function RaceWeekend({ nextRace, now }: RaceWeekendProps) {
 
     const lat = nextRace.Circuit.Location.lat;
     const long = nextRace.Circuit.Location.long;
@@ -50,9 +50,9 @@ export default function RaceWeekend({ nextRace }: RaceWeekendProps) {
                 </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                <DayCard sessions={card1} weather={weather1}/>
-                <DayCard sessions={card2} weather={weather2}/>
-                <DayCard sessions={card3} weather={weather3} isRaceDay/>
+                <DayCard sessions={card1} weather={weather1} now={now}/>
+                <DayCard sessions={card2} weather={weather2} now={now}/>
+                <DayCard sessions={card3} weather={weather3} isRaceDay now={now}/>
             </div>
         </div>
     )

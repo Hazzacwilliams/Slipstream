@@ -6,9 +6,10 @@ type DayCardsProps = {
     sessions: Session[]
     weather?: DayWeather
     isRaceDay?: boolean
+    now: number
 }
 
-export default function DayCard({ sessions, weather, isRaceDay = false }: DayCardsProps) {
+export default function DayCard({ sessions, weather, isRaceDay = false, now }: DayCardsProps) {
 
     const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(sessions[0].start);
     const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(sessions[0].start);
@@ -39,7 +40,7 @@ export default function DayCard({ sessions, weather, isRaceDay = false }: DayCar
                 {sessions.map(session => (
                     <li key={session.name} className={`flex flex-row justify-between text-base py-2 sm:py-2.5 border-t border-neutral-800 ${isRaceDay ? "font-bold" : ""}`}>
                         <span>{session.name}</span>
-                        <span className="font-semibold tabular-nums">{time.format(session.start)}</span>
+                        <span className="font-semibold tabular-nums">{session.start.getTime() < now ? "Finished - " + time.format(session.start) : time.format(session.start)}</span>
                     </li>
                 ))}
             </ul>

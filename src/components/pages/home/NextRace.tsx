@@ -1,5 +1,5 @@
 import type { Races } from "../../../api/types";
-import { toDate } from "../../utils/dateTime";
+import { timeToRaceFormatter, toDate } from "../../utils/dateTime";
 
 type NextRaceProps = {
     raceCalendar: Races[]
@@ -14,14 +14,7 @@ export default function NextRace({ raceCalendar, nextRace, now }: NextRaceProps)
 
     const weekendDates = new Intl.DateTimeFormat("en-GB", { month: "long", day: "numeric" }).formatRange(weekendStartDate, weekendEndDate);
 
-    const remaining = toDate(nextRace).getTime() - now;
-
-    const totalSeconds = Math.floor(remaining / 1000)
-    const days = Math.floor(totalSeconds / (60 * 60 * 24))
-    const hours = Math.floor(totalSeconds / (60 * 60) % 24)
-    const minutes = Math.floor(totalSeconds / 60 % 60)
-    const seconds = Math.floor(totalSeconds % 60)
-
+    const { days, hours, minutes, seconds } = timeToRaceFormatter(nextRace, now)
 
     return (
         <section className="w-full bg-neutral-900 border-b border-neutral-800">

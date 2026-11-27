@@ -23,3 +23,9 @@ export const podiumNumberSize: Record<string, string> = {
     "2": "text-3xl sm:text-4xl",
     "3": "text-2xl sm:text-3xl"
 }
+
+export const monthNameColour: Record<string, string> = {
+    "finished": "text-neutral-500",
+    "current": "text-red-500",
+    "upcoming": "text-neutral-100"
+}

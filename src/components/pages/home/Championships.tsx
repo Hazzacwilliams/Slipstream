@@ -1,3 +1,4 @@
+import { NavLink } from "react-router";
 import type { Races } from "../../../api/types";
 import { useStandings } from "../../../hooks/useStandings";
 import Podium from "./Podium";
@@ -8,9 +9,7 @@ type ChampionshipsProps = {
     now: number
 }
 
-export default function Championships({ raceCalendar, nextRace }: ChampionshipsProps) {
-
-    
+export default function Championships({ raceCalendar }: ChampionshipsProps) {
 
     const fullDriverStandings = useStandings('driver');
     const top3Drivers = fullDriverStandings.result?.DriverStandings?.slice(0, 3);
@@ -32,7 +31,7 @@ export default function Championships({ raceCalendar, nextRace }: ChampionshipsP
                 <h3 className="font-barlow text-2xl sm:text-3xl font-extrabold italic uppercase tracking-wide text-neutral-100 mb-1">Championships</h3>
                 <div className="flex flex-row justify-between text-sm text-neutral-400">
                     <span>After round {raceNo} of {totalRaces}</span>
-                    <span className="font-semibold uppercase tracking-wider hover:text-neutral-100 cursor-pointer min-h-11">Full standings →</span>
+                    <NavLink to="/standings" className="font-semibold uppercase tracking-wider hover:text-neutral-100 cursor-pointer min-h-11">Full standings →</NavLink>
                 </div>
             </div>
             <div className="grid lg:grid-cols-2 grid-cols-1 gap-5 sm:gap-8">

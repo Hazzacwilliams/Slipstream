@@ -117,7 +117,7 @@ export interface Results {
         millis: string
         time: string
     }
-    FastestLap: {
+    FastestLap?: {
         rank: string
         lap: string
         Time: {

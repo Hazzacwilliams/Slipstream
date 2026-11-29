@@ -1,6 +1,6 @@
 import type { MRDataRaces, Races } from "../../../api/types"
 import { useFetch } from "../../../hooks/useFetch"
-import { teamColour } from "../../styling/teamColours"
+import { teamColourFor } from "../../styling/teamColours"
 import { toDate, toDateFormatter } from "../../utils/dateTime"
 import ResultFact from "./ResultFact"
 
@@ -13,14 +13,17 @@ export default function SprintWinner({ round, race }: SWProps) {
 
     const { data, loading, error } = useFetch<MRDataRaces>(`https://api.jolpi.ca/ergast/f1/current/${round}/sprint/1`)
 
-    const results = data?.MRData.RaceTable.Races[0].SprintResults ?? []
+    const results = data?.MRData.RaceTable.Races[0]?.SprintResults ?? []
     const sprintWinner = results[0]
+    
+    if (loading) return <p>Loading Sprint Winner...</p>
+    if (error) return <p>Unable to fetch Sprint Winner...</p>
 
     if (!sprintWinner || !race.Sprint) return <p>No sprint result...</p>
 
     const rFProps = {
         label: "Sprint Winner",
-        colour: teamColour[sprintWinner.Constructor.constructorId ?? "#a3a3a3"],
+        colour: teamColourFor(sprintWinner.Constructor.constructorId),
         code: sprintWinner.Driver.code,
         surname: sprintWinner.Driver.familyName,
         time: sprintWinner.Time.time,
@@ -28,8 +31,6 @@ export default function SprintWinner({ round, race }: SWProps) {
     }
 
 
-    if (loading) return <p>Loading Sprint Winner...</p>
-    if (error) return <p>Unable to fetch Sprint Winner...</p>
 
     return (
         <ResultFact {...rFProps}/>

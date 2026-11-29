@@ -1,6 +1,6 @@
 import type { MRDataRaces, Races } from "../../../api/types";
 import { useFetch } from "../../../hooks/useFetch";
-import { teamColour } from "../../styling/teamColours";
+import { teamColourFor } from "../../styling/teamColours";
 import { toDate, toDateFormatter } from "../../utils/dateTime";
 import ResultFact from "./ResultFact";
 
@@ -21,7 +21,7 @@ export default function Pole({ round, race }: PProps) {
     if (!pole) return <p>No pole result...</p>
 
     const label = "Pole"
-    const colour = teamColour[pole.Constructor.constructorId] ?? "#a3a3a3"
+    const colour = teamColourFor(pole.Constructor.constructorId);
     const code = pole.Driver.code
     const surname = pole.Driver.familyName
     const time = pole.Q3 || pole.Q2 || pole.Q1

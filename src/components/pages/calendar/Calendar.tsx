@@ -3,7 +3,7 @@ import { useFetch } from "../../../hooks/useFetch"
 import TopBand from "./TopBand";
 import { toDate } from "../../utils/dateTime";
 import MainCalendarContent from "./MainCalendarContent";
-import { groupRaceByMonth, raceMonth } from "../../utils/calendar";
+import { groupRaceByMonth } from "../../utils/calendar";
 import { useNow } from "../../../hooks/useNow";
 
 export default function Calendar() {
@@ -17,18 +17,20 @@ export default function Calendar() {
     if (error) return <p>Unable to fetch races...</p>
 
     
-    const nextRace = raceCalendar.find(race => toDate(race).getTime() > now)
-    if (nextRace === undefined) return (<p>End of season! Come back next year!</p>)
+    const nextRace = raceCalendar.find(race => toDate(race).getTime() > now) 
 
-    const raceMonths = raceCalendar.map(race => raceMonth(race));
     const racesByMonth = groupRaceByMonth(raceCalendar);
 
-    const calendarInfo = { nextRace, raceCalendar, raceMonths, racesByMonth };
+    const nextRaceRound = nextRace?.round === undefined ? Infinity : parseInt(nextRace.round);
+    const openingRound = nextRaceRound === Infinity ? parseInt(raceCalendar[raceCalendar.length - 1].round) : nextRaceRound;
+
+    const topBandProps = { nextRace, raceCalendar, racesByMonth, nextRaceRound };
+    const mainCalendarContentProps = { racesByMonth, now, nextRaceRound, openingRound }
 
     return (
         <div className="bg-neutral-950 ">
-            <TopBand {...calendarInfo} />
-            <MainCalendarContent racesByMonth={racesByMonth} nextRace={nextRace} now={now} />
+            <TopBand {...topBandProps} />
+            <MainCalendarContent {...mainCalendarContentProps} />
         </div>
     )
 }

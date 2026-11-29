@@ -1,18 +1,18 @@
-import type { Races, Results, Status, TimeFormat } from "../../../api/types"
-import { toDateFormatter, toDate } from "../../utils/dateTime"
-import { teamColour } from "../../styling/teamColours";
+import type { Races, Results, Status } from "../../../api/types"
+import { toDateFormatter, toDate, timeToRaceFormatter } from "../../utils/dateTime"
+import { teamColourFor } from "../../styling/teamColours";
 
 type RSProps = {
     winner?: Results
     status: Status
     race: Races
-    nextRaceCountdown: TimeFormat
+    now: number
 }
 
-export default function RaceStatus({ winner, status, race, nextRaceCountdown }: RSProps) {
+export default function RaceStatus({ winner, status, race, now }: RSProps) {
 
     if (status === "current") {
-        const { days, hours, minutes } = nextRaceCountdown;
+        const { days, hours, minutes } = timeToRaceFormatter(race, now);;
         return (
             <>
                 <span className="text-xs font-semibold uppercase tracking-widest text-red-500">Lights out in</span>
@@ -32,7 +32,7 @@ export default function RaceStatus({ winner, status, race, nextRaceCountdown }: 
 
     if (!winner) return null
 
-    const colourForTeam = teamColour[winner.Constructor.constructorId] ?? '#a3a3a3';
+    const colourForTeam = teamColourFor(winner.Constructor.constructorId);
 
     return (
         <>

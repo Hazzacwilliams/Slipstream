@@ -1,4 +1,4 @@
-import type { Races, Results, Status, TimeFormat } from "../../../api/types";
+import type { Races, Results, Status } from "../../../api/types";
 import { toDate, toDateFormatter } from "../../utils/dateTime";
 import { formatRaceWeekendDates } from "../../utils/calendar";
 import { ChevronDown } from "../../icons/Icons";
@@ -8,17 +8,18 @@ import RaceDetails from "./RaceDetails";
 
 type RRProps = {
     race: Races
-    nextRaceCountdown: TimeFormat
+    now: number
     status: Status
     winner?: Results
+    openingRound: number
 }
 
-export default function RaceRow({ race, nextRaceCountdown, status, winner }: RRProps) {
+export default function RaceRow({ race, now, status, winner, openingRound }: RRProps) {
 
-    const [isOpen, setIsOpen] = useState(status === "current");
+    const [isOpen, setIsOpen] = useState(openingRound === parseInt(race.round));
 
     const textColour = status === "finished" ? "text-neutral-400" : "text-neutral-100"
-    const raceStatusProps = { race, nextRaceCountdown, status, winner }
+    const raceStatusProps = { race, now, status, winner }
 
     return (
         <li className={`${isOpen ? "bg-neutral-900 p-6" : "py-4"} ${status === "current" ? "border-t-4 border-t-red-600" : ""}`}>

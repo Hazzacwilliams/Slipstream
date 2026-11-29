@@ -1,5 +1,5 @@
 import type { ConstructorStanding, DriverStanding } from "../../../api/types";
-import { podiumNumberSize, podiumStepStyle, teamColour } from "../../styling/teamColours";
+import { podiumNumberSize, podiumStepStyle, teamColourFor } from "../../styling/teamColours";
 
 type PodiumProps = {
     top3: DriverStanding[] | ConstructorStanding[]
@@ -14,7 +14,7 @@ export default function Podium({ top3 }: PodiumProps) {
             {
                 top3.map(podium => {
                     const teamid = "Driver" in podium ? podium.Constructors.at(-1)?.constructorId : podium.Constructor.constructorId;
-                    const colour = (teamid ? teamColour[teamid] : '#a3a3a3') ?? '#a3a3a3';
+                    const colour = teamColourFor(teamid);
                     return (
                         "Driver" in podium ?
                             <div key={podium.position} className={`flex flex-col ${podium.position === '2' ? "order-first" : ""}`}>

@@ -1,19 +1,20 @@
-import type { MonthRaces, Races, TimeFormat } from "../../../api/types"
+import type { MonthRaces, Races } from "../../../api/types"
 import { monthNameColour } from "../../styling/teamColours"
 import { monthStatus, raceStatus } from "../../utils/calendar"
 import RaceRow from "./RaceRow"
 
 type MSProps = {
     raceResults: Races[]
-    nextRaceCountdown: TimeFormat
-    nextRoundInt: number
+    now: number
+    nextRaceRound: number
     raceMonth: MonthRaces
+    openingRound: number
 }
 
-export default function MonthSection({ raceResults, nextRaceCountdown, nextRoundInt, raceMonth }: MSProps) {
+export default function MonthSection({ raceResults, now, nextRaceRound, raceMonth, openingRound }: MSProps) {
 
 
-    const monthStatusVar = monthStatus(raceMonth, nextRoundInt)
+    const monthStatusVar = monthStatus(raceMonth, nextRaceRound)
     const plural = raceMonth.races.length === 1 ? "race" : "races"
 
     return (
@@ -24,9 +25,9 @@ export default function MonthSection({ raceResults, nextRaceCountdown, nextRound
             </div>
             <ol className="divide-y divide-neutral-800 w-full">
                 {raceMonth.races.map(race => {
-                    const status = raceStatus(parseInt(race.round), nextRoundInt)
+                    const status = raceStatus(parseInt(race.round), nextRaceRound)
                     const winner = raceResults.find(r => r.round === race.round)?.Results?.[0];
-                    const raceRowProps = { race, nextRaceCountdown, status, winner }
+                    const raceRowProps = { race, now, status, winner, openingRound }
                     return (
                         <RaceRow key={race.round} {...raceRowProps} />
                     )

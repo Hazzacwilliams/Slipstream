@@ -19,7 +19,7 @@ export default function MainCalendarContent({ racesByMonth, now, nextRaceRound, 
     const monthSectionProps = { raceResults, now, nextRaceRound, openingRound }
 
     return (
-        <div className="max-w-7xl mx-auto pt-4 pb-16 px-8">
+        <div className="max-w-7xl mx-auto pt-2 pb-10 sm:pt-4 sm:pb-16 px-4 sm:px-8">
             {
                 racesByMonth.map(raceMonth => {
                     return (
